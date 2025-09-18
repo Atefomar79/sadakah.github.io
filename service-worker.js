@@ -1,5 +1,5 @@
-const STATIC_CACHE_NAME = 'sadka-quran-static-v7'; // تحديث الإصدار
-const DYNAMIC_CACHE_NAME = 'sadka-quran-dynamic-v7';
+const STATIC_CACHE_NAME = 'sadka-quran-static-v8'; // قم بزيادة الرقم إلى v8
+const DYNAMIC_CACHE_NAME = 'sadka-quran-dynamic-v8'; // قم بزيادة الرقم إلى v8
 
 const STATIC_ASSETS = [
   '/',
@@ -11,9 +11,10 @@ const STATIC_ASSETS = [
   '/icon-512.png'
 ];
 
+// البيانات الأساسية مع روابط HTTPS المؤكدة
 const CORE_DATA_ASSETS = [
-    'https://api.alquran.cloud/v1/quran/quran-uthmani', // نص القرآن كاملاً
-    'https://api.quran.com/api/v4/quran/verses/uthmani?surah_number=36' // نص سورة يس
+    'https://api.alquran.cloud/v1/quran/quran-uthmani',
+    'https://api.quran.com/api/v4/quran/verses/uthmani?surah_number=36'
 ];
 
 
@@ -43,11 +44,21 @@ self.addEventListener('activate', event => {
 });
 
 self.addEventListener('fetch', event => {
-  event.respondWith(
-    caches.match(event.request).then(response => {
-        return response || fetch(event.request).catch(() => {
-            // يمكنك هنا إرجاع صفحة أوفلاين احتياطية إذا فشل كل شيء
-        });
-    })
-  );
+  const requestUrl = new URL(event.request.url);
+
+  // إذا كان الطلب لأحد الـ APIs، ابحث في الذاكرة أولاً
+  if (requestUrl.hostname === 'api.quran.com' || requestUrl.hostname === 'api.alquran.cloud') {
+      event.respondWith(
+          caches.match(event.request).then(response => {
+              return response || fetch(event.request);
+          })
+      );
+  } else {
+    // للملفات الأخرى، استخدم نفس الاستراتيجية
+    event.respondWith(
+      caches.match(event.request).then(response => {
+        return response || fetch(event.request);
+      })
+    );
+  }
 });
