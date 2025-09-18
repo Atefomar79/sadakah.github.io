@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صدقة جارية</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2c3e50">
+</head>
+<body>
+
+    <div id="main-screen" class="container">
+        <h1>صدقة جارية لـِ <br> <span class="name">ان شاء الله المرحومتان ليلي سيدابوزيد ابوطاقية وأختها هدي سيد ابوزيدابوطاقية</span></h1>
+        
+        <div class="navigation-grid">
+            <button id="open-quran-btn" class="nav-button">📖 المصحف الشريف</button>
+            <button id="open-yaseen-text-btn" class="nav-button">📜 قراءة سورة يس</button>
+            <button id="open-tasbih-btn" class="nav-button">📿 العدادات والمتابعة</button>
+            <button id="install-app-btn" class="nav-button install-button" style="display: none;">📥 تثبيت التطبيق</button>
+        </div>
+        
+        <div id="resume-reading-container" style="display: none;">
+             <button id="resume-btn" class="resume-button">العودة لآخر موضع قراءة</button>
+        </div>
+    </div>
+    
+    <div id="tasbih-screen" class="container fullscreen-panel" style="display: none; justify-content: start; padding-top: 50px;">
+        <div class="card">
+            <h2>قراءة سورة يس</h2>
+            <p id="yaseen-read-counter" class="counter">0</p>
+            <button id="yaseen-read-btn" class="button">أتممت قراءة سورة يس</button>
+        </div>
+        <div class="card">
+            <h2>قراءة سورة الفاتحة</h2>
+            <p id="fatiha-counter" class="counter">0</p>
+            <button id="fatiha-btn" class="button">قرأت الفاتحة</button>
+        </div>
+        <div class="card week-tracker">
+            <h2>متابعة الأسبوع</h2>
+            <ul class="week-list">
+                <li><input type="checkbox" id="chk-sat"><label for="chk-sat">السبت</label></li>
+                <li><input type="checkbox" id="chk-sun"><label for="chk-sun">الأحد</label></li>
+                <li><input type="checkbox" id="chk-mon"><label for="chk-mon">الإثنين</label></li>
+                <li><input type="checkbox" id="chk-tue"><label for="chk-tue">الثلاثاء</label></li>
+                <li><input type="checkbox" id="chk-wed"><label for="chk-wed">الأربعاء</label></li>
+                <li><input type="checkbox" id="chk-thu"><label for="chk-thu">الخميس</label></li>
+                <li><input type="checkbox" id="chk-fri"><label for="chk-fri">الجمعة</label></li>
+            </ul>
+        </div>
+        <div class="reset-button-container">
+            <button id="reset-btn">تصفير العدادات</button>
+        </div>
+        <button class="back-btn">العودة للرئيسية</button>
+    </div>
+
+    <div id="quran-screen" class="fullscreen-panel" style="display: none;">
+        <div id="quran-header">
+             <button class="back-btn">العودة</button>
+            <button id="fihrist-btn">الفهرس</button>
+            <button id="save-position-btn">حفظ الموضع</button>
+        </div>
+        <div id="quran-content-wrapper">
+            <div id="quran-content">
+                <div id="loading-quran">
+                    <p>الرجاء الانتظار، يتم تحميل بيانات المصحف الشريف لأول مرة...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="yaseen-text-screen" class="fullscreen-panel" style="display: none;">
+        <div id="yaseen-text-header">
+            <button class="back-btn">إغلاق</button>
+            <h2>سورة يس</h2>
+        </div>
+        <div id="yaseen-text-content-wrapper">
+            <div id="yaseen-text-content">
+                <p>جاري تحميل النص...</p>
+            </div>
+        </div>
+    </div>
+    
+    <div id="fihrist-modal" style="display: none;">
+        <div class="fihrist-content">
+            <div class="fihrist-header">
+                <h2>فهرس السور</h2>
+                <button id="close-fihrist-btn">إغلاق</button>
+            </div>
+            <div id="fihrist-list"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
